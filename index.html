@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FMP Self‑Assessment + Wellbeing Planner</title>
+  <meta name="description" content="Tick your rubric bands, see an overall estimate, and get a mindful action plan. All offline.">
+  <style>
+    /* Basic, dependency-free styles; see assets/styles.css for more */
+  </style>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="container header">
+    <h1>FMP Self‑Assessment + Wellbeing Planner</h1>
+    <p class="sub">Tick a band for each rubric dimension. Your overall estimate and a mindful action plan update live. Data stays in your browser.</p>
+    <div class="actions">
+      <button id="resetBtn" class="btn secondary">Reset</button>
+      <button id="downloadBtn" class="btn">Download plan (JSON)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <div class="grid two">
+        <div>
+          <div class="label">Overall estimate</div>
+          <div class="gradeRow">
+            <span id="gradeBadge" class="badge">—</span>
+            <span id="completedText" class="muted">(0/0 dimensions completed)</span>
+          </div>
+        </div>
+        <div class="grid two gap">
+          <label class="stack">
+            <span class="label">Weekly hours available</span>
+            <input type="number" id="hoursInput" min="0" max="60" value="16">
+          </label>
+          <label class="stack">
+            <span class="label">Stress level</span>
+            <select id="stressSelect">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section id="rubricSection" class="stack lg"></section>
+
+    <section class="panel">
+      <h2>Mindful Action Plan</h2>
+      <p class="muted">Focus first on your lowest‑scored area(s). Define one small, time‑boxed step using SMART‑LITE (Specific, Meaningful, Achievable, Relevant, Time‑boxed; Light, Iterative, Tiny, Enjoyable).</p>
+      <div id="focusList" class="stack"></div>
+      <div class="grid two gap">
+        <div class="panel soft">
+          <div class="label strong">Wellbeing suggestions</div>
+          <ul id="tipsList" class="list"></ul>
+        </div>
+        <div class="panel soft">
+          <div class="label strong">My notes / next steps</div>
+          <textarea id="notesArea" rows="7" placeholder="Write 2–3 tiny next steps you can do this week."></textarea>
+        </div>
+      </div>
+      <div class="note">
+        <strong>Privacy & accessibility</strong>
+        <ul class="list">
+          <li>Data stays in your browser. Use the Download button to save your plan locally.</li>
+          <li>Keyboard: Tab/Shift+Tab to move through bands; Space to select.</li>
+          <li>If you feel overwhelmed, consider reducing scope and speak to your supervisor.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <small>Aligned to module Learning Outcomes & rubric dimensions. See handbook for full criteria.</small>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
